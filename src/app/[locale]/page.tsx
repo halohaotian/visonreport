@@ -65,6 +65,22 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
 
   return (
     <main>
+      {/* JSON-LD structured data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'SoftwareApplication',
+            name: 'VisonReport',
+            url: `https://visonreport.com/${locale}`,
+            description: 'Transform requirements into visual architecture diagrams with AI. See the whole project in 1 minute.',
+            applicationCategory: 'DeveloperApplication',
+            operatingSystem: 'Web',
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
+          }),
+        }}
+      />
       {/* Header */}
       <header className="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">

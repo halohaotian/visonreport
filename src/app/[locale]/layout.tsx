@@ -15,12 +15,30 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const isEn = locale === 'en';
+  const title = isEn ? 'VisonReport — Visual Requirement Intelligence' : 'VisonReport — 需求全景可视化，一分钟看懂整个项目';
+  const description = isEn
+    ? 'Transform requirements into visual architecture diagrams with AI. See the whole project in 1 minute.'
+    : '上传需求文档，AI一键生成项目需求全景可视化图。让团队在一分钟内看到需求全貌。';
+  const url = `https://visonreport.com/${locale}`;
   return {
-    title: isEn ? 'VisonReport — Visual Requirement Intelligence' : 'VisonReport — 需求全景可视化，一分钟看懂整个项目',
-    description: isEn
-      ? 'Transform requirements into visual architecture diagrams with AI. See the whole project in 1 minute.'
-      : '上传需求文档，AI一键生成项目需求全景可视化图。让团队在一分钟内看到需求全貌。',
-    alternates: { canonical: `https://visonreport.vercel.app/${locale}` },
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'website',
+      url,
+      siteName: 'VisonReport',
+      title,
+      description,
+      locale: isEn ? 'en_US' : 'zh_CN',
+      images: [{ url: 'https://visonreport.com/og-default.png', width: 1200, height: 630, alt: 'VisonReport — Visual Requirement Intelligence' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ['https://visonreport.com/og-default.png'],
+    },
   };
 }
 
